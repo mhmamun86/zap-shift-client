@@ -6,6 +6,10 @@ import Profile from '@/pages/Profile/Profile';
 import Login from '@/pages/auth/Login';
 import Register from '@/pages/auth/Register';
 import ProtectedRoute from './ProtectedRoute';
+import Coverage from '@/pages/Coverage/Coverage';
+import Pricing from '@/pages/Pricing/Pricing';
+import About from '@/pages/About/About';
+
 export const Router = createBrowserRouter([
   {
     path: '/',
@@ -31,6 +35,19 @@ export const Router = createBrowserRouter([
       {
         path: 'register',
         Component: Register,
+      },
+      {
+        path: 'pricing',
+        Component: Pricing,
+      },
+      {
+        path: 'about',
+        Component: About,
+      },
+      {
+        path: 'coverage',
+        Component: Coverage,
+        loader: () => fetch('/coverage.json').then(res => res.json()),
       },
     ],
   },
